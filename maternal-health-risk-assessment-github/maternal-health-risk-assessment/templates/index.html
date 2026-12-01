@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maternal Health Risk Demo</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #162d32; background: #f4f8f7; }
+    body { margin: 0; } main { max-width: 760px; margin: 40px auto; padding: 28px; background: white; border-radius: 16px; box-shadow: 0 8px 32px #173b3512; }
+    h1 { margin: 0 0 8px; } .notice { background: #fff3d9; border-left: 4px solid #d69b1e; padding: 14px; line-height: 1.5; }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 24px 0; }
+    label { display: grid; gap: 6px; font-weight: 600; } input { font: inherit; padding: 10px; border: 1px solid #bdccca; border-radius: 8px; }
+    button { grid-column: 1/-1; padding: 12px; color: white; background: #176c61; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+    .result,.error { padding: 14px; border-radius: 8px; } .result { background: #e8f4ef; } .error { background: #fdebea; }
+    small { color: #536665; font-weight: 400; }
+  </style>
+</head>
+<body><main>
+  <h1>Maternal Health Risk Assessment</h1>
+  <p>Local educational demo using a machine-learning model.</p>
+  <p class="notice"><strong>Not for medical use:</strong> This model uses synthetic demo data and is not clinically validated. Do not use predictions for healthcare decisions or enter real patient data.</p>
+  {% if result %}<div class="result"><strong>Demo model category: {{ result }}</strong><br><small>This is an experimental software output, not a medical assessment.</small></div>{% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    {% for name in features %}
+      <label>{{ name.replace('_', ' ')|title }}
+        <input name="{{ name }}" type="number" step="any" value="{{ values[name] }}" required>
+      </label>
+    {% endfor %}
+    <button type="submit">Run demo prediction</button>
+  </form>
+</main></body></html>
